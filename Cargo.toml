@@ -5,7 +5,7 @@ members = ["azimuth", "display", "eclipse", "ipc", "manifold", "simular"]
 metadata.crane.name = "non-spatial-input"
 
 [workspace.package]
-version = "0.53.0-rc.1"
+version = "0.53.0-rc.2"
 edition = "2024"
 
 [workspace.dependencies]
@@ -18,13 +18,13 @@ tokio = { version = "1.32.0", features = [
 ] }
 
 [workspace.dependencies.gluon-ipc]
-version = "0.1.1"
+version = "0.2.0"
 # git = "https://github.com/StardustXR/gluon-ipc.git"
 
 [workspace.dependencies.stardust-xr-fusion]
-version = "0.53.0-rc.1"
+version = "0.53.0-rc.2"
 # git = "https://github.com/StardustXR/core.git"
 
 [workspace.dependencies.stardust-xr-molecules]
-version = "0.53.0-rc.1"
+version = "0.53.0-rc.2"
 # git = "https://github.com/StardustXR/molecules.git"
