@@ -22,7 +22,6 @@ winit = "0.29.15"
 input-event-codes = "5.16.8"
 mint = { version = "0.5.9" }
 ctrlc = "3.4.4"
-map-range = "0.1.2"
 glam = { version = "0.33.0", features = ["mint"] }
 ipc = { path = "../ipc" }
 as-raw-xcb-connection = { version = "1.0.1", optional = true }
