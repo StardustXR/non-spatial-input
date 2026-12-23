@@ -24,7 +24,13 @@ version = "0.3.0"
 [workspace.dependencies.stardust-xr-fusion]
 version = "0.53.0"
 # git = "https://github.com/StardustXR/core.git"
+path = "../../core/fusion"
 
 [workspace.dependencies.stardust-xr-molecules]
 version = "0.53.0"
 # git = "https://github.com/StardustXR/molecules.git"
+path = "../../molecules"
+
+[patch."https://github.com/StardustXR/core.git"]
+stardust-xr-protocol.path = "../../core/protocol"
+stardust-xr-fusion.path = "../../core/fusion"

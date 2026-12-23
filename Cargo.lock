@@ -2634,8 +2634,6 @@ dependencies = [
 [[package]]
 name = "stardust-xr-fusion"
 version = "0.53.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2718c3b14e41431566f5a51d801b0917c7d4112179f95afdb69309718fdeea49"
 dependencies = [
  "glam",
  "gluon-ipc",
@@ -2650,8 +2648,6 @@ dependencies = [
 [[package]]
 name = "stardust-xr-molecules"
 version = "0.53.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "755cccd60dfa97e96f969d020df25dbfd78a3b6aa5275d5fd77392de8c504b12"
 dependencies = [
  "futures",
  "glam",
@@ -2671,8 +2667,6 @@ dependencies = [
 [[package]]
 name = "stardust-xr-molecules-protocols"
 version = "0.53.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5584f2d9f3b494e5838199d4ee5cbf4f42695f50be69ff99e3791547f9b9f298"
 dependencies = [
  "gluon-ipc",
  "gluon-ipc-codegen",
@@ -2683,8 +2677,6 @@ dependencies = [
 [[package]]
 name = "stardust-xr-protocol"
 version = "0.53.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "516f402e394bb203ef93ed7c5feaa60669ce47d1bc28743449ceb2206423949a"
 dependencies = [
  "glam",
  "gluon-ipc",

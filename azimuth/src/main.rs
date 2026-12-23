@@ -65,6 +65,7 @@ struct MouseState {
 }
 
 struct MousePointer {
+	root: SpatialRef,
 	spatial: Spatial,
 	state: Mutex<MouseState>,
 }
@@ -85,7 +86,7 @@ impl MousePointer {
 
 		let _ = self
 			.spatial
-			.set_local_transform(PartialTransform::from_rotation(rotation));
+			.set_transform(self.root.clone(), PartialTransform::from_rotation(rotation));
 	}
 
 	fn button(&self, button: u32, pressed: bool) {
@@ -233,14 +234,15 @@ async fn main() {
 	)
 	.unwrap();
 
-	let (client, _root) = Client::connect(&[]).await.expect("Couldn't connect");
+	let (client, root) = Client::connect(&[]).await.expect("Couldn't connect");
 	let hmd = Tracked::hmd_spatial().await.unwrap();
 
 	// parented to the root, not the hmd, so only the mouse ever rotates it, the frame loop
 	// pins its position to the hmd
-	let (pointer_spatial, pointer_ref) = Spatial::new(&client, client.root(), Transform::IDENTITY)
-		.await
-		.unwrap();
+	let (pointer_spatial, pointer_ref) =
+		Spatial::new(&client, &root.spatial_ref, Transform::IDENTITY)
+			.await
+			.unwrap();
 	// circle() is on the XZ plane, stand it up so it faces down the beam
 	let (reticle_spatial, _) = Spatial::new(
 		&client,
@@ -259,6 +261,7 @@ async fn main() {
 	let (method, _proxy, _query) = InputMethod::new_beam(
 		&client,
 		MousePointer {
+			root: root.spatial_ref.clone(),
 			spatial: pointer_spatial,
 			state: Mutex::default(),
 		},
@@ -273,7 +276,7 @@ async fn main() {
 
 	let keyboard_beam = SpatialInputBeam::new(
 		&client,
-		pointer_ref,
+		pointer_ref.clone(),
 		|_, v| Some(KeyboardHandler::from_ref(v)),
 		KeyboardHandler::ID.into(),
 		f32::INFINITY,
@@ -293,6 +296,7 @@ async fn main() {
 		client.frame_receiver(),
 		method.handler().clone(),
 		hmd,
+		pointer_ref,
 		reticle_spatial,
 		reticle_lines,
 	));
@@ -312,6 +316,7 @@ async fn frame_loop(
 	mut frames: broadcast::Receiver<FrameInfo>,
 	method: Arc<InputMethod<MousePointer>>,
 	hmd: SpatialRef,
+	pointer_ref: SpatialRef,
 	reticle_spatial: Spatial,
 	reticle_lines: Lines,
 ) {
@@ -330,7 +335,7 @@ async fn frame_loop(
 		// translation only, so the pointer rides along with the head without turning with it
 		let _ = method
 			.spatial
-			.set_relative_transform(hmd.clone(), PartialTransform::from_translation([0.0; 3]));
+			.set_transform(hmd.clone(), PartialTransform::from_translation([0.0; 3]));
 		method.aim();
 
 		method.send(info.predicted_display_time).await;
@@ -345,8 +350,10 @@ async fn frame_loop(
 		let now_distance = reticle_depth(&*method.cache().handlers().await);
 		if now_distance != distance {
 			distance = now_distance;
-			let _ = reticle_spatial
-				.set_local_transform(PartialTransform::from_translation([0.0, 0.0, -distance]));
+			let _ = reticle_spatial.set_transform(
+				pointer_ref.clone(),
+				PartialTransform::from_translation([0.0, 0.0, -distance]),
+			);
 		}
 	}
 }
